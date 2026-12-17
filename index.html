@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFF9EC">
+<title>THE GROUND · Product Knowledge Handbook</title>
+<meta name="claude:search" content="คู่มือความรู้สินค้าสำหรับพนักงานหน้าร้าน THE GROUND (Cincin, Beanboys, Workshop) หน้าแรกแตะเข้าเมนู เลือกขนมเพื่อดูราคา ส่วนประกอบ สารก่อภูมิแพ้ที่ยืนยันแล้ว และวิธีเก็บรักษา มีหน้าแยกสำหรับประโยคแนะนำและคำถามที่ลูกค้ามักถาม ดีไซน์สะอาดโล่ง ภาพขนมใหญ่บนจาน มีจุดแตะบนขนมและหิมะตกเบา ๆ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Parisienne&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Nunito:ital,wght@0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="tnav" aria-label="เมนูหลัก">
+    <a href="#menu" data-nav="menu" data-i="navMenu">เมนู</a>
+    <a href="#answers" data-nav="answers" data-i="navAns">ตอบลูกค้า</a>
+  </nav>
+  <a class="logo" href="#" aria-label="THE GROUND หน้าแรก">The Ground</a>
+  <button class="lang" id="lang" aria-label="เปลี่ยนภาษา / Change language"><span data-l="th">TH</span><span data-l="en">EN</span></button>
+</header>
+
+<main id="app">
+  <!-- 1) HOME -->
+  <section class="view" data-view="home" aria-labelledby="hT">
+    <div class="xtree" id="xtree">
+      <div class="xt-stage" id="xtStage">
+        <h1 class="xt-h" id="hT">The Christmas Collection<br>2026</h1>
+        <img class="xt-img" id="xtImg" alt="" decoding="async">
+        <div class="xt-lights" id="xtLights" aria-hidden="true"></div>
+        <div class="xt-photos" id="xtPhotos"></div>
+        <p class="xt-note">Tap a treat to discover more.</p>
+        <p class="xt-handle">@BeanboysBakery</p>
+      </div>
+    </div>
+    <div class="home2">
+      <div class="hd">
+        <p class="scr" aria-hidden="true">The Menu</p>
+        <h2 class="disp" data-i="allMenu">เมนูทั้งหมด</h2>
+      </div>
+      <div class="caps" id="hTabs" role="group" aria-label="ร้าน"></div>
+      <div class="cards" id="hgrid"></div>
+      <div class="doors">
+        <a class="door" href="#menu"><span class="scr" aria-hidden="true">The Collection</span><b data-i="doorMenu">เมนูขนม</b><small id="dMenuN"></small></a>
+        <a class="door blue" href="#answers"><span class="scr" aria-hidden="true">A Little Note</span><b data-i="doorAns">ตอบลูกค้า</b><small id="dAnsN"></small></a>
+      </div>
+      <div class="dates-box"><p class="kick" data-i="dates">วันสำคัญ</p><ol class="dates" id="dates"></ol></div>
+    </div>
+  </section>
+
+  <!-- 2) MENU -->
+  <section class="view" data-view="menu" aria-labelledby="mT" hidden>
+    <div class="band blue top-band">
+      <div class="wrap">
+        <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i="home">หน้าแรก</span></a>
+        <header class="m-head">
+          <span class="deco-bow" aria-hidden="true"></span>
+          <p class="kick">Christmas Collection 2026</p>
+          <h2 class="m-title" id="mT"><span class="disp">The Christmas</span><span class="scr">Collection</span></h2>
+          <p class="m-sub" data-i="menuSub">แตะการ์ดขนมเพื่อดูราคา ส่วนประกอบ และวิธีแนะนำลูกค้า</p>
+        </header>
+        <label class="search" for="q">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ค้นหาเมนู" aria-label="ค้นหาเมนู">
+          <button type="button" class="clear" id="qClear" aria-label="ล้างคำค้นหา" hidden>×</button>
+        </label>
+        <div class="caps" id="storeTabs" role="group" aria-label="ร้าน"></div>
+      </div>
+    </div>
+    <span class="edge" aria-hidden="true"></span>
+    <div class="band cream">
+      <div class="wrap">
+        <div class="cards" id="mgrid"></div>
+        <p class="empty" id="empty" hidden data-i="empty">ไม่พบเมนูนี้ ลองพิมพ์คำอื่นนะคะ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) PRODUCT -->
+  <section class="view" data-view="product" aria-labelledby="pName" hidden>
+    <div id="pView"></div>
+  </section>
+
+  <!-- 4) ANSWERS (ตอบลูกค้า) -->
+  <section class="view" data-view="answers" aria-labelledby="aT" hidden>
+    <div class="band blue top-band">
+      <div class="wrap">
+        <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i="home">หน้าแรก</span></a>
+        <header class="m-head">
+          <span class="deco-env" aria-hidden="true"></span>
+          <p class="scr" aria-hidden="true">A Little Note</p>
+          <h2 class="disp th-h" id="aT" data-i="ansT">ตอบลูกค้า</h2>
+          <p class="m-sub" data-i="ansSub">ประโยคแนะนำ และคำถามที่ลูกค้ามักถาม แยกตามเมนู</p>
+        </header>
+        <div class="caps" id="ansTabs" role="group" aria-label="หมวด"></div>
+      </div>
+    </div>
+    <span class="edge" aria-hidden="true"></span>
+    <div id="ansBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="updated"></p>
+  <p data-i="footVat">ราคาทุกรายการยังไม่รวม VAT · ภาพ Cookie Maple Leaf เป็นภาพอ้างอิงการตกแต่งเท่านั้น</p>
+  <p data-i="footPdpa">ใช้ภายในสำหรับพนักงาน · ติดต่อทีม Bakery ผ่าน LINE กลุ่มส่วนกลางเท่านั้น</p>
+</footer>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-label="ขยายภาพ">
+  <img id="zoomImg" alt="">
+  <button class="zx" id="zoomX" aria-label="ปิดภาพ">×</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 1) ข้อมูลสินค้า (แก้ไฟล์นี้เพื่อเพิ่ม/เปลี่ยนสินค้า) -->
+<script src="data/products.js"></script>
+<!-- 2) ข้อความ UI สองภาษา -->
+<script src="js/i18n.js"></script>
+<!-- 3) การทำงานของหน้าเว็บ -->
+<script src="js/app.js"></script>
+</body>
+</html>
